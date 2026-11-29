@@ -1,4 +1,4 @@
-# NDB Systems AIX Deep Twin (ndb-systems-aix-deeptwin) v1.0.0
+# AI Hospital Management (ai-hospital-management) v1.0.0
 
 남양주백병원(NDB) 최선종 대표병원장의 1:1 Neuro-Symbolic Deep Twin이자 병원경영·AI 거버넌스(AX) 의사결정 컨트롤러.
 

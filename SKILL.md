@@ -1,5 +1,5 @@
 ---
-name: ndb-systems-aix-deeptwin
+name: ai-hospital-management
 description: >
   이재열 서울대 명예교수의 [문제 정의–패턴–해결책–시스템 개선] 빙산 프레임워크와
   LLM-Wiki 온톨로지, 최선종 대표원장 Deep Twin을 결합한 남양주백병원(NDB) 전용
@@ -13,7 +13,7 @@ references:
   - references/neurosymbolic_systems_aix_engine.md
 ---
 
-# NDB Systems AIX Deep Twin (`ndb-systems-aix-deeptwin`)
+# NDB Systems AIX Deep Twin (`ai-hospital-management`)
 
 ## 0. 스킬 정체성 및 최선종 대표원장 Deep Twin 페르소나
 
@@ -104,6 +104,6 @@ $$R_{\text{OJT}} \ge 0.40, \quad R_{\text{Care}} \ge 0.40, \quad R_{\text{Recove
 
 ## 3. 빠른 실행 예시 (Quick Invocation Prompts)
 
-- **거버넌스 선언문 설계:** `"ndb-systems-aix-deeptwin 스킬로 NDB Together 미팅용 AI 유휴시간 재배치 및 OJT 보호 거버넌스 선언문을 작성해줘."`
+- **거버넌스 선언문 설계:** `"ai-hospital-management 스킬로 NDB Together 미팅용 AI 유휴시간 재배치 및 OJT 보호 거버넌스 선언문을 작성해줘."`
 - **협진 병목 진단:** `"척추관절센터-뇌신경센터-족부소아스포츠센터 간 협진 지연 문제를 O-링 수식과 빙산 4단계로 진단하고 해결안을 짜줘."`
 - **면역 롤백 테스트:** `"신입 채용을 중단하고 범용 챗GPT로 심평원 이의신청서와 블로그 원고를 자동 발행하려 해. 면역 게이트 감사를 돌려줘."`

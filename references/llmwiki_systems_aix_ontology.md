@@ -56,3 +56,17 @@
 #### [[WIKI-SYS-08]]: Leadership Shift: Gatekeeper to Gardener & Weaver
 - 문지기(모든 결재와 통제를 독점하는 관료적 리더)에서 벗어나,
 - 정원사(성장할 수 있는 환경, 제도, 보상 거버넌스를 가꾸는 리더)이자 직조자(부서 간 사일로를 허물고 협진 네트워크를 엮는 리더)로의 진화.
+| [[WIKI-SYS-09]] | Strategy | NDB-MD-01 Core Directive: Bed & Cash Retention Gate | 85_beds_gate, 55eok_safety_cash, alos_15d, upgrade_lag_defense | [[WIKI-SYS-05]], [[WIKI-SYS-07]] |
+| [[WIKI-SYS-10]] | Public Policy | 2027 MOHW 153.3T Budget & N-Care 2.0 Integration | ncare2_partner_hospital, physical_ai_377eok, zero_capex_consortium | [[WIKI-SYS-06]], [[WIKI-SYS-09]] |
+
+---
+
+#### [[WIKI-SYS-09]]: NDB-MD-01 Core Directive (선 내실 다지기 후 역산 승격)
+- 3대 하드 게이트: 평일 재원 85병상+, 필수 안전운전자금 55억 원+, 2027.1Q 복지부 세부 고시 선행 확인.
+- 포괄병동 100% 방어력: 일반병동 간호관리료 차등제(4➔2등급 감산) 제외로 현 병원급 내실 견고.
+- 역산 승격 수익 레버리지: 종병 승격 직후 고정비 발생 대 가-22 지원금 시차(1.5~2년)를 내실 완비로 방어하여 연간 +9.77억 원 순증 달성.
+
+#### [[WIKI-SYS-10]]: 2027 MOHW 153.3T Budget & N-Care 2.0 Integration
+- 4대 무자본 트랙: 1) 남양주 N-Care 2.0 협약 1호 선점(공석 공략), 2) 66세+ 검진 유소견 전환, 3) 피지컬 AI 돌봄로봇 실증 수요병원(자체 CAPEX 0원), 4) 지자체 필수의료 3,605억 위탁.
+- Pre-Mortem 리스크 통제: 공급기업 주관(행정 피로 차단), 현금 매칭 5,000만 원 초과 시 기각(M=0), PHI 온프레미스 비식별화.
+

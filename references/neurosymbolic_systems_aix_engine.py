@@ -129,3 +129,68 @@ if __name__ == "__main__":
     print("O-Ring Score:", res.oring_performance_score)
     print("Bottleneck:", res.bottleneck_link)
     print("Triggers Tripped:", res.immune_triggers_tripped)
+
+def audit_ndb_md01_readiness(
+    weekday_avg_beds: float,
+    actual_bank_cash_eok: float,
+    alos_days: float,
+    notice_2027_1q_verified: bool
+) -> Dict[str, Any]:
+    """NDB-MD-01 선 내실 다지기 3대 하드 게이트 검증기"""
+    actions = []
+    gate1_beds = weekday_avg_beds >= 85.0
+    gate2_cash = actual_bank_cash_eok >= 55.0
+    gate3_notice = notice_2027_1q_verified
+
+    if not gate1_beds:
+        actions.append(f"[Gate 1 미달] 평일 재원병상({weekday_avg_beds:.1f}병상) < 85병상 기준. 조기 승격 금지, 입원 모수 선행 확보 필요.")
+    if not gate2_cash:
+        actions.append(f"[Gate 2 미달] 실보유 은행잔고({actual_bank_cash_eok:.1f}억) < 55.0억 필수안전선 침범. CAPEX 지출 전면 동결.")
+    if not gate3_notice:
+        actions.append("[Gate 3 미달] 2027.1Q 복지부 적합질환군 상세 코드 및 가-22 단가 고시 미확인. 세부 지표 대조 선행.")
+
+    all_passed = gate1_beds and gate2_cash and gate3_notice
+    decision = "종합병원 승격 및 2029 인증 역산 집행(YES)" if all_passed else "선(先) 내실 다지기 단계 유지(M=0 선승격 보류)"
+
+    return {
+        "ndb_md01_passed": all_passed,
+        "gate1_beds_passed": gate1_beds,
+        "gate2_cash_passed": gate2_cash,
+        "gate3_notice_passed": gate3_notice,
+        "alos_safe": alos_days <= 15.0,
+        "decision": decision,
+        "actions": actions
+    }
+
+
+def audit_mohw_2027_budget_track(
+    track_name: str,
+    is_demand_hospital_only: bool,
+    cash_matching_krw: float,
+    phi_secure_onprem: bool
+) -> Dict[str, Any]:
+    """2027 복지부 153.3조 실전 수혜 사전부검(Pre-Mortem) 가드레일 감사"""
+    actions = []
+    passed = True
+
+    if not is_demand_hospital_only:
+        passed = False
+        actions.append("[행정 피로 경보] 병원 단독 주관기관 참여 금지. 공급기업 주관 컨소시엄의 실증 수요병원으로만 참여하십시오.")
+
+    if cash_matching_krw > 50_000_000:
+        passed = False
+        actions.append(f"[현금 매칭 위험] 현금 매칭액({cash_matching_krw/10000:,.0f}만 원) > 5,000만 원 상한 초과. Bucket-1 안전현금 훼손으로 기각(M=0).")
+
+    if not phi_secure_onprem:
+        passed = False
+        actions.append("[보안 경보] 환자 개인정보(PHI) 외부 유출 위험 감지. 100% 비식별화 및 온프레미스 연동을 명시하십시오.")
+
+    if passed:
+        actions.append(f"[{track_name}] 실전 수혜 및 국비 무자본 도입 적격 승인.")
+
+    return {
+        "track_name": track_name,
+        "audit_passed": passed,
+        "actions": actions
+    }
+
